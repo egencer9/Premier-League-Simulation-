@@ -1,0 +1,376 @@
+{
+	"info": {
+		"_postman_id": "b5f7b8d0-5b1a-4b1e-8b1a-5b1a4b1e8b1a",
+		"name": "League Simulator",
+		"description": "A collection for testing the League Simulator API endpoints. The league consists of 4 teams (Manchester United, Liverpool, Chelsea, Arsenal) playing in a double round-robin format.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "League Management",
+			"item": [
+				{
+					"name": "Initialize League",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/init",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["init"]
+						},
+						"description": "Reset the league to its initial state. This will reset all matches, standings, and estimations."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "http://localhost:8080/init"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": {
+								"message": "League initialized successfully"
+							}
+						}
+					]
+				},
+				{
+					"name": "Play Week",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/play/week/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["play", "week", "1"]
+						},
+						"description": "Simulate all matches for a specific week. Replace '1' with the desired week number (1-6)."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "http://localhost:8080/play/week/1"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": {
+								"message": "Week played successfully"
+							}
+						}
+					]
+				},
+				{
+					"name": "Play All Matches",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/play/all",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["play", "all"]
+						},
+						"description": "Simulate all remaining matches in the league."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "http://localhost:8080/play/all"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": {
+								"message": "All league matches played successfully"
+							}
+						}
+					]
+				},
+				{
+					"name": "Edit Match Result",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"home_goals\": 2,\n    \"away_goals\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/matches/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["matches", "1"]
+						},
+						"description": "Edit the result of a specific match. Replace '1' with the match ID. Provide home_goals and away_goals in the request body."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "PUT",
+								"url": {
+									"raw": "http://localhost:8080/matches/1"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": {
+								"message": "Match result updated successfully"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Data Retrieval",
+			"item": [
+				{
+					"name": "Get Teams",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/teams",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["teams"]
+						},
+						"description": "Get all teams in the league with their strength ratings."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"url": {
+									"raw": "http://localhost:8080/teams"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": [
+								{
+									"id": 1,
+									"name": "Manchester United",
+									"strength": 0.85
+								},
+								{
+									"id": 2,
+									"name": "Liverpool",
+									"strength": 0.90
+								},
+								{
+									"id": 3,
+									"name": "Chelsea",
+									"strength": 0.80
+								},
+								{
+									"id": 4,
+									"name": "Arsenal",
+									"strength": 0.75
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Get Matches by Week",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/matches/week/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["matches", "week", "1"]
+						},
+						"description": "Get all matches for a specific week. Replace '1' with the desired week number (1-6)."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"url": {
+									"raw": "http://localhost:8080/matches/week/1"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": [
+								{
+									"id": 1,
+									"week": 1,
+									"home_team_id": 1,
+									"away_team_id": 2,
+									"home_goals": 0,
+									"away_goals": 0,
+									"played": false
+								},
+								{
+									"id": 2,
+									"week": 1,
+									"home_team_id": 3,
+									"away_team_id": 4,
+									"home_goals": 0,
+									"away_goals": 0,
+									"played": false
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Get Standings by Week",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/standings/week/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["standings", "week", "1"]
+						},
+						"description": "Get league standings for a specific week. Replace '1' with the desired week number (0-6). Week 0 shows initial standings."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"url": {
+									"raw": "http://localhost:8080/standings/week/1"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": [
+								{
+									"team_id": 1,
+									"week": 1,
+									"played": 1,
+									"wins": 1,
+									"draws": 0,
+									"losses": 0,
+									"goals_for": 2,
+									"goals_against": 1,
+									"points": 3,
+									"goal_difference": 1
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Estimations",
+			"item": [
+				{
+					"name": "Calculate Estimations",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/calculate-estimations?week=4",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["calculate-estimations"],
+							"query": [
+								{
+									"key": "week",
+									"value": "4",
+									"description": "Week number to calculate estimations from (default: 4)"
+								}
+							]
+						},
+						"description": "Calculate position probabilities for each team based on current standings and remaining matches. Uses Monte Carlo simulation with 1000 runs."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"url": {
+									"raw": "http://localhost:8080/calculate-estimations"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": {
+								"message": "Estimations calculated successfully"
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Estimations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/estimations",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["estimations"]
+						},
+						"description": "Get the calculated position probabilities for each team."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"url": {
+									"raw": "http://localhost:8080/estimations"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"body": [
+								{
+									"team_id": 1,
+									"position": 1,
+									"probability": 42.1
+								},
+								{
+									"team_id": 1,
+									"position": 2,
+									"probability": 35.1
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+} 
