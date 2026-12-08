@@ -2,6 +2,7 @@ package config
 
 import (
 	"database/sql"
+	"os"
 
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -17,7 +18,7 @@ type Config struct {
 func NewConfig() *Config {
 	return &Config{
 		DBUser:     "root",
-		DBPassword: "12345678",
+		DBPassword: os.Getenv("DB_PASSWORD"),
 		DBHost:     "127.0.0.1",
 		DBPort:     "3306",
 		DBName:     "premier_league",
